@@ -22,7 +22,7 @@ Two parts:
 2. Read [CLAUDE.md](CLAUDE.md) — full conventions, tech stack, doc index.
 3. Read [.claude/docs/ARCHITECTURE.md](.claude/docs/ARCHITECTURE.md) — system bible.
 4. Check [.claude/docs/SPRINTS.md](.claude/docs/SPRINTS.md) — current task list.
-5. Domain rules in [.claude/rules/](.claude/rules/) load per-file by glob.
+5. Domain rules in [.agents/rules/](.agents/rules/) load per-file by glob.
 6. Skills (loadable domain knowledge) in [.claude/skills/](.claude/skills/).
 
 ## Hard rules
@@ -31,7 +31,7 @@ Two parts:
 - After Python addon changes: reload the addon in Blender (or restart `blender --background` in tests), then run the relevant Vitest integration test.
 - After TS changes: `cd Tools && npm run build`, then run tests.
 - Every new MCP tool needs an integration test in `Tools/test/tools/`.
-- Tool outputs must follow the structured contract in [.claude/rules/mcp-tools.md](.claude/rules/mcp-tools.md).
+- Tool outputs must follow the structured contract in [.agents/rules/mcp-tools.md](.agents/rules/mcp-tools.md).
 - `bpy` is **not thread-safe.** All mutations run on the main thread via the timer drain — never call `bpy.*` from the HTTP background thread.
 
 ## Reference repositories

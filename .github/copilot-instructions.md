@@ -12,7 +12,7 @@ This repo is dual-harness: Claude Code and GitHub Copilot work from the same con
 
 ## File-scoped rules
 
-Copilot loads per-file rules from [`.github/instructions/`](instructions/) automatically when their `applyTo` glob matches. They mirror the rules in [`.claude/rules/`](../.claude/rules/) — same content, different harness location.
+Copilot loads per-file rules from [`.github/instructions/`](instructions/) automatically when their `applyTo` glob matches. They mirror the rules in [`.agents/rules/`](../.agents/rules/) — same content, different harness location.
 
 | Glob | Rule file |
 |---|---|
@@ -41,7 +41,7 @@ If the **blender-agent** MCP is connected and the user asks to model, rig, anima
 - **Integration test per new tool.** New TS tool → new file in `Tools/test/tools/`. New addon handler → covered by the TS tool's test.
 - **`bpy` is not thread-safe.** Every mutation goes through the main-thread timer drain. Never call `bpy.*` from the HTTP background thread.
 - **Wrap mutations in undo.** Composite tools end with a single `bpy.ops.ed.undo_push(message=...)`.
-- **Structured output contract.** Every tool returns `{ ok, data, refs, nextSteps, warnings, errorCode }`. See [`.claude/rules/mcp-tools.md`](../.claude/rules/mcp-tools.md).
+- **Structured output contract.** Every tool returns `{ ok, data, refs, nextSteps, warnings, errorCode }`. See [`.agents/rules/mcp-tools.md`](../.agents/rules/mcp-tools.md).
 - **No commits to `main`.** Work goes on `dev` or a topic branch off `dev`.
 - **No AI attribution in commits / PRs.** Write as a developer.
 - **`ref/` is read-only.** Never modify, never copy verbatim. Study and write our own to our contract.

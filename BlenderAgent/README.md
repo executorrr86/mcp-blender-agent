@@ -21,4 +21,4 @@ BlenderAgent/
 
 ## Rules
 
-Read [`.claude/rules/python-blender.md`](../.claude/rules/python-blender.md) before touching anything here. The main-thread rule is non-negotiable.
+Read [`.agents/rules/python-blender.md`](../.agents/rules/python-blender.md) before touching anything here. The main-thread rule is non-negotiable.

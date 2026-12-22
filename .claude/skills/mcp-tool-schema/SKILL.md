@@ -17,8 +17,8 @@ Checklist for adding a new tool. Read end-to-end before writing the tool file.
 - [ ] On failure: `ok: false`, `errorCode` from the registry, `warnings` with detail.
 - [ ] Description string written for the LLM consuming the tool — under 200 chars for simple, structured multi-line for complex (especially exports).
 - [ ] Integration test in `Tools/test/tools/<tool-name>.test.ts` covering happy path, every `errorCode` branch, idempotency where applicable.
-- [ ] Python handler exists if needed, registered via `@handler("METHOD", "/path")`, follows the handler pattern from [.claude/rules/python-blender.md](../../rules/python-blender.md).
-- [ ] If a new `errorCode` is introduced: added to both [.claude/rules/mcp-tools.md](../../rules/mcp-tools.md) and [.github/instructions/mcp-tools.instructions.md](../../../.github/instructions/mcp-tools.instructions.md).
+- [ ] Python handler exists if needed, registered via `@handler("METHOD", "/path")`, follows the handler pattern from [.agents/rules/python-blender.md](../../../.agents/rules/python-blender.md).
+- [ ] If a new `errorCode` is introduced: added to both [.agents/rules/mcp-tools.md](../../../.agents/rules/mcp-tools.md) and [.github/instructions/mcp-tools.instructions.md](../../../.github/instructions/mcp-tools.instructions.md).
 - [ ] If a new entity type is introduced: added to the ref-naming table in [.claude/skills/tool-chains/SKILL.md](../tool-chains/SKILL.md).
 
 ## Tool file template

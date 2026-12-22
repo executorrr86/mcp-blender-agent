@@ -110,7 +110,7 @@ We will explicitly **not**:
 Two distinct users:
 
 - **The end user** — a technical artist, indie dev, or pipeline TA who runs Blender daily and uses an AI agent to drive it. They never read this repo's source. They paste an install prompt and start working.
-- **The contributor** — another developer or agent extending the toolset. They read [CLAUDE.md](CLAUDE.md), [ARCHITECTURE.md](.claude/docs/ARCHITECTURE.md), [DECISIONS.md](.claude/docs/DECISIONS.md), the rules in [.claude/rules/](.claude/rules/), and the skills in [.claude/skills/](.claude/skills/), then add tools.
+- **The contributor** — another developer or agent extending the toolset. They read [CLAUDE.md](CLAUDE.md), [ARCHITECTURE.md](.claude/docs/ARCHITECTURE.md), [DECISIONS.md](.claude/docs/DECISIONS.md), the rules in [.agents/rules/](.agents/rules/), and the skills in [.claude/skills/](.claude/skills/), then add tools.
 
 The end user must never need to know that "tools are in `Tools/src/tools/`". The contributor must never need to ask "where do I put a new tool".
 

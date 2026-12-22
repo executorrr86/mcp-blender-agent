@@ -5,7 +5,7 @@ description: Blender Python API cheat sheet for AI agents — bpy.data vs bpy.op
 
 # Blender API cheat sheet
 
-Companion to [.claude/rules/python-blender.md](../../rules/python-blender.md). Load when designing or reviewing a Python handler.
+Companion to [.agents/rules/python-blender.md](../../../.agents/rules/python-blender.md). Load when designing or reviewing a Python handler.
 
 ## The four modules you'll touch every day
 

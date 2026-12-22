@@ -106,7 +106,7 @@ Five required pieces:
 | `refs.sceneName` | `sceneName` |
 | `refs.objectNames[]` | (list enumerations) |
 
-When introducing a new entity type, **add the row here AND** in [.claude/rules/mcp-tools.md](../../rules/mcp-tools.md) AND [.github/instructions/mcp-tools.instructions.md](../../../.github/instructions/mcp-tools.instructions.md).
+When introducing a new entity type, **add the row here AND** in [.agents/rules/mcp-tools.md](../../../.agents/rules/mcp-tools.md) AND [.github/instructions/mcp-tools.instructions.md](../../../.github/instructions/mcp-tools.instructions.md).
 
 ## Designing a new tool — work backwards from the chain
 
