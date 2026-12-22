@@ -1260,7 +1260,7 @@ Multi-step flows that are worth packaging as single high-level tools:
 - **New Python handler module:** `BlenderAgent/handlers/uv_bake.py` (replaces or supplements generic handlers).
 - **New TS tool group:** `Tools/src/tools/uv-bake.ts` registering ~26 tools.
 - **New tests:** `Tools/test/tools/uv-*.test.ts` (individual tests per tool), plus integration tests for composites.
-- **New errorCodes:** Add all B4 codes to [.claude/rules/mcp-tools.md](.claude/rules/mcp-tools.md) registry.
+- **New errorCodes:** Add all B4 codes to [.agents/rules/mcp-tools.md](.agents/rules/mcp-tools.md) registry.
 - **Documentation:** Tool descriptions follow LLM-audience style per [mcp-tool-schema SKILL.md](.claude/skills/mcp-tool-schema/SKILL.md).
 
 ---

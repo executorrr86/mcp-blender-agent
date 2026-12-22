@@ -26,7 +26,7 @@ Tools/
 
 ## Rules
 
-Read [`.claude/rules/typescript.md`](../.claude/rules/typescript.md) and [`.claude/rules/mcp-tools.md`](../.claude/rules/mcp-tools.md) before touching anything here.
+Read [`.agents/rules/typescript.md`](../.agents/rules/typescript.md) and [`.agents/rules/mcp-tools.md`](../.agents/rules/mcp-tools.md) before touching anything here.
 
 ## Commands (after S0)
 

@@ -72,7 +72,7 @@ Many operators that "look" data-driven actually require a live 3D View or UV Edi
 
 Mesh editing requires Edit Mode on the mesh. Bone editing requires Edit Mode on the armature. Pose-mode constraints work in either Pose or Object mode (data API), but interactive verification requires Pose Mode.
 
-**Pattern:** every mode-sensitive tool wraps in a `with_mode(obj, 'EDIT', lambda: ...)` helper that records previous mode, switches, mutates, restores. See [.claude/rules/python-blender.md](../../rules/python-blender.md).
+**Pattern:** every mode-sensitive tool wraps in a `with_mode(obj, 'EDIT', lambda: ...)` helper that records previous mode, switches, mutates, restores. See [.agents/rules/python-blender.md](../../../.agents/rules/python-blender.md).
 
 **Affected tools:** `bone_add`, `bone_set_head_tail`, `bone_set_roll`, `bone_set_parent`, `armature_symmetrize`, all `mesh_*` Edit Mode primitives, `uv_mark_seams`, etc.
 

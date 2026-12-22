@@ -6,7 +6,7 @@ applyTo: "BlenderAgent/**/*.py"
 
 For all files under `BlenderAgent/`. They run inside Blender's embedded Python interpreter (CPython 3.11+ on Blender 4.2 LTS).
 
-Matching Claude Code version: [`.claude/rules/python-blender.md`](../../.claude/rules/python-blender.md) — keep both in sync.
+Matching Claude Code version: [`.agents/rules/python-blender.md`](../../.agents/rules/python-blender.md) — keep both in sync.
 
 ## Threading — the most important rule
 
@@ -128,7 +128,7 @@ class HandlerError(Exception):
         super().__init__(message)
 ```
 
-The TS server maps `HandlerError.code` to `errorCode` in the tool response. Use codes from the registry in [`.claude/rules/mcp-tools.md`](../../.claude/rules/mcp-tools.md). Don't invent new codes without registering them.
+The TS server maps `HandlerError.code` to `errorCode` in the tool response. Use codes from the registry in [`.agents/rules/mcp-tools.md`](../../.agents/rules/mcp-tools.md). Don't invent new codes without registering them.
 
 ## Logging
 

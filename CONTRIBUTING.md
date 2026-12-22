@@ -29,7 +29,7 @@ Failed build = not done.
 
 ## 5. Tool contract is non-negotiable
 
-Every MCP tool returns `{ ok, data, refs, nextSteps, warnings, errorCode }`. Read [.claude/rules/mcp-tools.md](.claude/rules/mcp-tools.md). New error codes go in the registry there + in [.github/instructions/mcp-tools.instructions.md](.github/instructions/mcp-tools.instructions.md).
+Every MCP tool returns `{ ok, data, refs, nextSteps, warnings, errorCode }`. Read [.agents/rules/mcp-tools.md](.agents/rules/mcp-tools.md). New error codes go in the registry there + in [.github/instructions/mcp-tools.instructions.md](.github/instructions/mcp-tools.instructions.md).
 
 ## 6. Threading is non-negotiable
 

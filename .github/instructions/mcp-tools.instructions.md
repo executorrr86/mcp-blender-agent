@@ -4,7 +4,7 @@ applyTo: "Tools/src/tools/**/*.ts"
 
 # MCP tool contract
 
-Apply to every file under `Tools/src/tools/`. This is the **agent-facing API contract**. Mirror of [`.claude/rules/mcp-tools.md`](../../.claude/rules/mcp-tools.md) — keep in sync.
+Apply to every file under `Tools/src/tools/`. This is the **agent-facing API contract**. Mirror of [`.agents/rules/mcp-tools.md`](../../.agents/rules/mcp-tools.md) — keep in sync.
 
 ## Required output shape
 
@@ -51,7 +51,7 @@ export type ToolResult<T = unknown> = {
 | `INVALID_PARAMS` | Input failed Zod validation (registration wrapper, not your handler). |
 | `MAIN_THREAD_ERROR` | Exception raised inside the drain `fn`. Detail in `warnings`. |
 
-Add new codes here AND in [`.claude/rules/mcp-tools.md`](../../.claude/rules/mcp-tools.md). Keep both in sync.
+Add new codes here AND in [`.agents/rules/mcp-tools.md`](../../.agents/rules/mcp-tools.md). Keep both in sync.
 
 ## Input validation with Zod
 

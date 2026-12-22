@@ -43,7 +43,7 @@ Agents call tools like `object_create`, `bone_add`, `material_assign_slot`, `sha
 
 1. **Subsystem-equivalent APIs only.** Use `bpy.data` and `bpy.ops` directly. Never reach for deprecated 2.7x-style globals like `Blender.*`. When an operator requires context, wrap in `bpy.context.temp_override(...)` and restore on exit.
 2. **Composite atomic flows.** A single high-level tool drains its mutations on the main thread and ends with a single `bpy.ops.ed.undo_push(message=...)`. Agents shouldn't have to orchestrate undo manually. See [.claude/skills/tool-chains/SKILL.md](.claude/skills/tool-chains/SKILL.md).
-3. **Structured output contract.** Every tool returns `{ ok, data, refs, nextSteps, warnings, errorCode }`. `refs` are IDs the agent passes to the next tool. `nextSteps` are hints, never commands. See [.claude/rules/mcp-tools.md](.claude/rules/mcp-tools.md).
+3. **Structured output contract.** Every tool returns `{ ok, data, refs, nextSteps, warnings, errorCode }`. `refs` are IDs the agent passes to the next tool. `nextSteps` are hints, never commands. See [.agents/rules/mcp-tools.md](.agents/rules/mcp-tools.md).
 4. **Main-thread marshalling.** `bpy` is **not thread-safe**. The HTTP server runs on a background thread, enqueues a callable, then blocks on a `threading.Event` until the `bpy.app.timers` drain on the main thread executes it and posts the result. **Never call `bpy.*` from the HTTP thread directly.**
 5. **Mode-aware mutations.** Mesh edits switch to Edit Mode, armature edits to Edit/Pose Mode, restore on exit. Idempotent — entering a mode you're already in is a no-op.
 6. **Snapshots, not binary diffs.** `.blend` is binary; never try to diff it. Use structured JSON snapshots for graphs and scenes.
@@ -65,13 +65,13 @@ All living docs are in [.claude/docs/](.claude/docs/). **`ARCHITECTURE.md` is th
 | [.claude/docs/SPRINTS.md](.claude/docs/SPRINTS.md) | Active sprint tasks — source of truth for what to work on |
 | [.claude/docs/HISTORY.md](.claude/docs/HISTORY.md) | Session snapshots |
 
-Domain rules in [.claude/rules/](.claude/rules/) (loaded per-file by `applyTo` glob):
+Domain rules in [.agents/rules/](.agents/rules/) (loaded per-file by `applyTo` glob):
 
 | File | applyTo |
 |---|---|
-| [.claude/rules/python-blender.md](.claude/rules/python-blender.md) | `BlenderAgent/**/*.py` |
-| [.claude/rules/typescript.md](.claude/rules/typescript.md) | `Tools/**/*.ts` |
-| [.claude/rules/mcp-tools.md](.claude/rules/mcp-tools.md) | `Tools/src/tools/**/*.ts` |
+| [.agents/rules/python-blender.md](.agents/rules/python-blender.md) | `BlenderAgent/**/*.py` |
+| [.agents/rules/typescript.md](.agents/rules/typescript.md) | `Tools/**/*.ts` |
+| [.agents/rules/mcp-tools.md](.agents/rules/mcp-tools.md) | `Tools/src/tools/**/*.ts` |
 
 Skills in [.claude/skills/](.claude/skills/) — domain knowledge packaged for the agent to load on demand:
 
@@ -105,7 +105,7 @@ These apply in every conversation without invoking a command.
 - Errors propagate as Python exceptions — caught at the handler boundary and converted to `{ ok: false, errorCode: ... }`.
 
 **When touching TypeScript MCP server code:**
-- Every tool returns the structured contract (see [.claude/rules/mcp-tools.md](.claude/rules/mcp-tools.md)).
+- Every tool returns the structured contract (see [.agents/rules/mcp-tools.md](.agents/rules/mcp-tools.md)).
 - Zod schema for every input — no `any`.
 - Integration test required: add to `Tools/test/tools/<your-tool>.test.ts`.
 - After ANY TS change run `npm run build`. The parent agent does the build; sub-agents do not.
@@ -300,7 +300,7 @@ type ToolResult<T> = {
 };
 ```
 
-See [.claude/rules/mcp-tools.md](.claude/rules/mcp-tools.md) for the full contract, error code table, and ID-chain conventions.
+See [.agents/rules/mcp-tools.md](.agents/rules/mcp-tools.md) for the full contract, error code table, and ID-chain conventions.
 
 ---
 

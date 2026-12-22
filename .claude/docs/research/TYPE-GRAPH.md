@@ -4,7 +4,7 @@ The entity types Blender exposes, who produces them, who consumes them, and how 
 
 Blender is **name-keyed** (see [DECISIONS.md ADR-005](../DECISIONS.md)) — every datablock has a `.name` that is unique within its `bpy.data` collection. Tool outputs return `refs.<entityName>` strings (or string arrays) that the next tool consumes as inputs.
 
-This file is the **dependency map** for tool authors: when you add a new tool, find its inputs in this graph (who produces them) and its outputs (who consumes them). That defines `relatedTools.upstream[]` and `relatedTools.downstream[]` per the [MCP tool contract](../../rules/mcp-tools.md).
+This file is the **dependency map** for tool authors: when you add a new tool, find its inputs in this graph (who produces them) and its outputs (who consumes them). That defines `relatedTools.upstream[]` and `relatedTools.downstream[]` per the [MCP tool contract](../../../.agents/rules/mcp-tools.md).
 
 ---
 

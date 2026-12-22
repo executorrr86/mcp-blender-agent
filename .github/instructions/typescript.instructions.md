@@ -4,7 +4,7 @@ applyTo: "Tools/**/*.ts"
 
 # TypeScript rules
 
-Apply to all TS files under `Tools/`. Mirror of [`.claude/rules/typescript.md`](../../.claude/rules/typescript.md) — keep in sync.
+Apply to all TS files under `Tools/`. Mirror of [`.agents/rules/typescript.md`](../../.agents/rules/typescript.md) — keep in sync.
 
 ## Module system
 
